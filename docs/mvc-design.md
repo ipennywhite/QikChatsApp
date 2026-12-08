@@ -124,6 +124,9 @@ git add docs/mvc-design.md
 git commit -m "docs: add custom session login and post ownership to MVC design"
 git push
 
+change branch
+git switch 01-docs/mvc-design
+
 git add docs/mvc-design.md
 git commit -m "docs: add migrations, Eloquent models, relationships to doc"
 git push
@@ -156,7 +159,9 @@ git push -u origin 02-feature/database-models
 change branch
 git switch 01-docs/mvc-design
 
-
+git add docs/mvc-design.md
+git commit -m "docs: add migrations, Eloquent models, relationships to doc"
+git push
 
 
 
