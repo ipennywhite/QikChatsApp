@@ -118,3 +118,8 @@ Anyone can view posts (index, show).
 Creating a post (store) assigns user_id from session('active_user_id').
 
 edit, update, and destroy check that $post->user_id === session('active_user_id'); otherwise, block the action with an error alert or 403 response.
+
+Commit the Update
+git add docs/mvc-design.md
+git commit -m "docs: add custom session login and post ownership to MVC design"
+git push
