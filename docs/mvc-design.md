@@ -123,3 +123,38 @@ Commit the Update
 git add docs/mvc-design.md
 git commit -m "docs: add custom session login and post ownership to MVC design"
 git push
+
+Git Branch Setup for Step 2
+git checkout -b 02-feature/database-models
+
+1. Migrations to Create
+ php artisan make:migration create_categories_table 
+ php artisan make:migration create_chats_table 
+ 
+
+ 2. Eloquent Models to Create / Update
+ php artisan make:model Category
+ php artisan make:model Chat
+
+ Migrate the tables
+ php artisan migrate
+
+
+ Create Controllers
+ php artisan make: controller UserController
+ php artisan make: controller ChatController
+ php artisan make: controller CategoryController
+
+git add database/app/Models/
+git commit -m "feat: add migrations, Eloquent models, relationships"
+git push -u origin 02-feature/database-models
+
+change branch
+git switch 01-docs/mvc-design
+
+git add docs/mvc-design.md
+git commit -m "docs: add migrations, Eloquent models, relationships to doc"
+git push
+
+
+
