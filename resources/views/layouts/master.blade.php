@@ -31,7 +31,7 @@
 
                     @auth
                         <li class="nav-item me-3 text-white-50">
-                            Welcome, <span class="text-white fw-semibold">{{ Auth::user()->name }}</span>
+                            Welcome, <span class="text-white fw-semibold">{{ auth::user()->name }}</span>
                         </li>
                         <li class="nav-item">
                             <form action="{{ route('logout') }}" method="POST" class="d-inline">

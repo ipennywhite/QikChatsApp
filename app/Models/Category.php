@@ -21,5 +21,10 @@ class Category extends Model
         // A category can have many chats
         return $this->hasMany(Chat::class);
     }
+    // SEO-Friendly Category Slug URL
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
     
 }

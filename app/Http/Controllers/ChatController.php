@@ -12,7 +12,7 @@ class ChatController extends Controller
     // chat index Page (with search, category filter, and sorting)
     public function index(Request $request)
     {
-        $query = Chat::with('user', 'category')->latest();
+        $query = Chat::with('user', 'category');
 
         // Apply search filter
         if ($request->filled('search') && $request->search !== '') {
@@ -42,7 +42,7 @@ class ChatController extends Controller
     // Dedicated search page: combined text + user + category filters 
     public function search(Request $request)
     {
-        $query = Chat::with('user', 'category')->latest();
+        $query = Chat::with('user', 'category');
 
         // Apply search filter to post content or User name
         if ($request->filled('search') && $request->search !== '') {

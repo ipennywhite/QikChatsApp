@@ -34,7 +34,9 @@ Route::post('/register', [UserController::class, 'register'])->name('register');
 Route::get('/login', [UserController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [UserController::class, 'login'])->name('login.submit');
 
-Route::post('/logout', [UserController::class, 'logout'])->middleware('auth')->name('logout');
+// Ends the user's session (POST) and redirects to the logout confirmation page (GET)
+Route::post('/logout', [UserController::class, 'logout'])->name('logout');
+Route::get('/logged-out', [UserController::class, 'loggedOut'])->name('logged-out');
 
 // chat routes
 Route::get('/chats', [ChatController::class, 'index'])->name('chats.index');

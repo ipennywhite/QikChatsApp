@@ -59,4 +59,21 @@ class UserController extends Controller
         return view('auth.login');
     }
 
+    // Handle logout action (POST): clear user session, regenerate CSRF token, and redirect
+    public function logout(Request $request)
+    {
+        auth()->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('logged-out');
+    }
+
+    // Show logout confirmation page (GET) after redirecting from the POST logout action
+    public function loggedOut()
+    {
+        return view('auth.logout');
+    }
+
 }

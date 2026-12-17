@@ -81,7 +81,7 @@
                         </div>
                         <p class="mb-2 text-break">{{ $comment->body }}</p>
 
-                        @if($comment->user_id === Auth::id())
+                        @if($comment->user_id === auth::id())
                             <div class="d-flex gap-2">
                                 <a href="{{ route('comments.edit', $comment->id) }}" class="btn btn-sm btn-outline-primary py-0 px-2">Edit</a>
                                 <form action="{{ route('comments.destroy', $comment->id) }}" method="POST" onsubmit="return confirm('Delete this reply?');">
