@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Login - QikchatApp')
+@section('title', 'Login - QikChatsApp')
 
 @section('content')
 <div class="row justify-content-center mt-5">

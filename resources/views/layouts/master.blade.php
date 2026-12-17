@@ -16,7 +16,7 @@
         <div class="container">
             <a class="navbar-brand d-flex align-items-center fw-bold" href="{{ route('chats.index') }}">
     <img src="{{ asset('images/logo.png') }}" alt="Qikchat Logo" width="30" height="30" class="d-inline-block align-text-top me-2 rounded-circle">
-    QikchatApp
+    QikChatsApp
 </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -70,7 +70,7 @@
     <!-- Footer -->
     <footer class="text-center py-4 text-muted border-top bg-white mt-5">
         <div class="container">
-            <small>&copy; {{ date('Y') }} QikchatApp. Built with Laravel & Bootstrap 5 for MCAST Server-Side Scripting.</small>
+            <small>&copy; {{ date('Y') }} QikChatsApp. Built with Laravel & Bootstrap 5 for MCAST Server-Side Scripting.</small>
         </div>
     </footer>
 
