@@ -29,4 +29,10 @@ class Chat extends Model
         // A chat belongs to a category
         return $this->belongsTo(Category::class);
     }
+
+    // define the relationship with the Comment model
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 }

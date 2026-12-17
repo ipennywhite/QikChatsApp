@@ -162,7 +162,7 @@ class ChatController extends Controller
     }
     public function show(Chat $chat)
     {
-        $chat->load('user', 'category');
+        $chat->load('user', 'category', 'comments.user');
         return view('chats.show', compact('chat'));
     }
 }

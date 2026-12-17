@@ -48,4 +48,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Chat::class);
     }
+    // define the relationship with the Comment model
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 }
