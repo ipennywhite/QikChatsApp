@@ -50,6 +50,46 @@
 
         <!-- Feed List -->
         <h4 class="mb-3 text-secondary">Recent Chats</h4>
+
+        <!-- Search, Filter & Sort Bar -->
+        <div class="card shadow-sm mb-3">
+            <div class="card-body py-2">
+                <form action="{{ route('chats.index') }}" method="GET" class="row g-2 align-items-center">
+                    <div class="col-md-5">
+                        <input
+                            type="text"
+                            name="q"
+                            class="form-control form-control-sm"
+                            placeholder="Search chats..."
+                            value="{{ request('q') }}"
+                        >
+                    </div>
+                    <div class="col-md-3">
+                        <select name="category" class="form-select form-select-sm">
+                            <option value="">All Categories</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select name="sort" class="form-select form-select-sm">
+                            <option value="latest" {{ request('sort', 'latest') === 'latest' ? 'selected' : '' }}>Newest</option>
+                            <option value="oldest" {{ request('sort') === 'oldest' ? 'selected' : '' }}>Oldest</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-flex gap-1">
+                        <button type="submit" class="btn btn-sm btn-primary w-100">Filter</button>
+                        @if(request()->hasAny(['q', 'category', 'sort']))
+                            <a href="{{ route('chats.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                        @endif
+                    </div>
+                </form>
+            </div>
+        </div>
+
         @forelse($chats as $chat)
             <div class="card shadow-sm mb-3">
                 <div class="card-body">

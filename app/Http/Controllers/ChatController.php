@@ -8,10 +8,32 @@ use App\Models\Category;
 
 class ChatController extends Controller
 {
-    // chat index Page
-    public function index()
+    // chat index Page (with search, category filter, and sorting)
+    public function index(Request $request)
     {
-        $chats = Chat::with('user', 'category')->latest()->paginate(10); // Fetch chats with related user and category, paginated
+        $query = Chat::with('user', 'category')->latest();
+
+        // Apply search filter
+        if ($request->has('search') && $request->search !== '') {
+            $query->where('content', 'like', '%' . $request->search . '%');
+        }
+
+        // Apply category filter
+        if ($request->has('category') && $request->category !== '') {
+            $query->where('category_id', $request->category);
+        }
+
+        // Apply sorting by latest or oldest
+        if ($request->has('sort')) {
+            $sort = $request->sort;
+            if ($sort === 'oldest') {
+                $query->oldest();
+            } else {
+                $query->latest();
+            }
+        }
+
+        $chats = $query->paginate(10); // Fetch chats with related user and category, paginated
         $categories = Category::all(); // Fetch all categories
         return view('chats.index', compact('chats', 'categories'));
     }
