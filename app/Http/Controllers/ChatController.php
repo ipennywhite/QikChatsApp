@@ -44,15 +44,13 @@ class ChatController extends Controller
     {
         $query = Chat::with('user', 'category')->latest();
 
-        // Apply search filter to post content
+        // Apply search filter to post content or User name
         if ($request->filled('search') && $request->search !== '') {
-            $query->where('content', 'like', '%' . $request->search . '%');
-        }
+            $search = $request->search;
+            $userIds = User::where('name', 'like', '%' . $search . '%')->pluck('id');
 
-        // Apply User filter to user name
-        if($request->filled('user') && $request->user !== ''){
-            $userIds = User::where('name','like', '%' . $request->user . '%')->pluck('id');
-            $query->whereIn('user_id', $userIds);
+            $query->where('content', 'like', '%' . $search . '%')
+                  ->orWhereIn('user_id', $userIds);
         }
 
         // Apply category filter
@@ -70,7 +68,7 @@ class ChatController extends Controller
             }
         }
 
-        $chats = $query->paginate(10)->whitQueryString(); // Fetch chats with related user and category, paginated
+        $chats = $query->paginate(10)->withQueryString(); // Fetch chats with related user and category, paginated
         $categories = Category::all(); // Fetch all categories
         return view('chats.search', compact('chats', 'categories'));
     }   
@@ -137,7 +135,7 @@ class ChatController extends Controller
         // Validate the incoming request data
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'], // Category ID is required and must exist in the categories table
-            'content' => ['required', 'string', 'max:1000'], // Chat content is required and must be a string with a max length of 1000 characters
+            'content' => ['required', 'string', 'max:250'], // Chat content is required and must be a string with a max length of 250 characters
         ]);
 
         // Update the chat with the validated data

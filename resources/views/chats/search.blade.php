@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Search Chats - QikchatsApp')
+@section('title', 'Search Chats - QikChatsApp')
 
 @section('content')
 <div class="row justify-content-center">
@@ -15,28 +15,16 @@
         <div class="card shadow-sm mb-4">
             <div class="card-body">
                 <form action="{{ route('chats.search') }}" method="GET" class="row g-2 align-items-end">
-                    <div class="col-md-4">
-                        <label for="q" class="form-label small text-muted mb-1">Post Text</label>
+                    <div class="col-md-6">
+                        <label for="search" class="form-label small text-muted mb-1">Search</label>
                         <input
                             type="text"
-                            name="user"
-                            id="user"
+                            name="search"
+                            id="search"
                             class="form-control form-control-sm"
-                            placeholder="Search in chat..."
-                            value="{{ request('user') }}"
+                            placeholder="Search post text or user name..."
+                            value="{{ request('search') }}"
                         >
-                    </div>
-
-                    <div class="col-md-3">
-                        <label for="user_id" class="form-label small text-muted mb-1">Author</label>
-                        <select name="user_id" id="user_id" class="form-select form-select-sm">
-                            <option value="">All Users</option>
-                            @foreach($users as $user)
-                                <option value="{{ $user->id }}" {{ request('user_id') == $user->id ? 'selected' : '' }}>
-                                    {{ $user->name }}
-                                </option>
-                            @endforeach
-                        </select>
                     </div>
 
                     <div class="col-md-3">
@@ -51,7 +39,7 @@
                         </select>
                     </div>
 
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         <label for="sort" class="form-label small text-muted mb-1">Sort</label>
                         <select name="sort" id="sort" class="form-select form-select-sm">
                             <option value="latest" {{ request('sort', 'latest') === 'latest' ? 'selected' : '' }}>Newest</option>
@@ -86,7 +74,13 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div>
-                            <span class="fw-bold text-dark">{{ $chat->user->name }}</span>
+                            <span class="fw-bold text-dark">
+                                @if($search !== '')
+                                    {!! preg_replace('/(' . preg_quote(e($search), '/') . ')/i', '<mark>$1</mark>', e($chat->user->name)) !!}
+                                @else
+                                    {{ $chat->user->name }}
+                                @endif
+                            </span>
                             <span class="badge bg-secondary ms-2">{{ $chat->category->name }}</span>
                         </div>
                         <small class="text-muted">{{ $chat->created_at->diffForHumans() }}</small>
