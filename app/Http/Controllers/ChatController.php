@@ -11,9 +11,9 @@ class ChatController extends Controller
     // chat index Page
     public function index()
     {
-        $chat = Chat::with('user', 'category')->latest()->paginate(10); // Fetch chats with related user and category, paginated
+        $chats = Chat::with('user', 'category')->latest()->paginate(10); // Fetch chats with related user and category, paginated
         $categories = Category::all(); // Fetch all categories
-        return view('chats.index', compact('chat', 'categories'));
+        return view('chats.index', compact('chats', 'categories'));
     }
 
     // chat create Page
@@ -42,7 +42,7 @@ class ChatController extends Controller
         ]);
 
         // Create a new chat associated with the authenticated user
-        Auth()->user()->chats()->create($validated); 
+        auth()->user()->chats()->create($validated); 
         // Redirect back to the chats index with a success message
         return redirect()->route('chats.index')->with('success', 'Chat message sent successfully!'); 
 
@@ -52,12 +52,12 @@ class ChatController extends Controller
     public function edit(Chat $chat)
     {
         if (!auth()->check()) {
-    return redirect()->route('login');
-    }
+        return redirect()->route('login');
+        }
 
-    if ($chat->user_id !== auth()->id()) {
-        abort(403);
-    }
+        if ($chat->user_id !== auth()->id()) {
+            abort(403);
+        }
         // Retrieve the chat by its ID
         if($chat->user_id !== auth()->id()){
             abort(403); // If the authenticated user is not the owner of the chat, abort with a 403 Forbidden response
@@ -106,5 +106,10 @@ class ChatController extends Controller
         $chat->delete();
         // Redirect back to the chats index with a success message
         return redirect()->route('chats.index')->with('success', 'Chat message deleted successfully!');
+    }
+    public function show(Chat $chat)
+    {
+        $chat->load('user', 'category');
+        return view('chats.show', compact('chat'));
     }
 }
