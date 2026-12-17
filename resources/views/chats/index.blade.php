@@ -7,29 +7,46 @@
     <div class="col-md-8">
         
         <!-- Post Form Card -->
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-white fw-bold text-primary">What's on your mind?</div>
-            <div class="card-body">
-                <form action="{{ route('chats.store') }}" method="POST">
-                    @csrf
-                    <div class="mb-3">
-                        <label for="category_id" class="form-label">Category</label>
-                        <select name="category_id" id="category_id" class="form-select" required>
-                            <option value="">-- Choose Category --</option>
-                            @foreach($categories as $category)
-                                <option value="{{ $category->id }}">{{ $category->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
+        @auth
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white fw-bold text-primary">What's on your mind?</div>
+                <div class="card-body">
+                    <form action="{{ route('chats.store') }}" method="POST">
+                        @csrf
+                        <div class="mb-3">
+                            <label for="category_id" class="form-label">Category</label>
+                            <select name="category_id" id="category_id" class="form-select @error('category_id') is-invalid @enderror" required>
+                                <option value="">-- Choose Category --</option>
+                                @foreach($categories as $category)
+                                    <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                        {{ $category->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('category_id')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                    <div class="mb-3">
-                        <textarea name="content" rows="3" maxlength="280" class="form-control" placeholder="Share your thoughts..." required></textarea>
-                    </div>
+                        <div class="mb-3">
+                            <textarea name="content" rows="3" maxlength="280" class="form-control @error('content') is-invalid @enderror" placeholder="Share your thoughts..." required>{{ old('content') }}</textarea>
+                            @error('content')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                    <button type="submit" class="btn btn-primary px-4">Post Chat</button>
-                </form>
+                        <button type="submit" class="btn btn-primary px-4">Post Chat</button>
+                    </form>
+                </div>
             </div>
-        </div>
+        @else
+            <div class="card shadow-sm mb-4 p-3 text-center bg-white">
+                <p class="mb-0 text-muted">
+                    <a href="{{ route('login') }}" class="text-decoration-none fw-semibold">Log in</a> or 
+                    <a href="{{ route('register') }}" class="text-decoration-none fw-semibold">register</a> to post a chat.
+                </p>
+            </div>
+        @endauth
 
         <!-- Feed List -->
         <h4 class="mb-3 text-secondary">Recent Chats</h4>
