@@ -1,6 +1,6 @@
 @extends('layouts.master')
 
-@section('title', 'Qikchat Feed')
+@section('title', 'QikchatsApp Feed')
 
 @section('content')
 <div class="row justify-content-center">
@@ -58,10 +58,10 @@
                     <div class="col-md-5">
                         <input
                             type="text"
-                            name="q"
+                            name="search"
                             class="form-control form-control-sm"
                             placeholder="Search chats..."
-                            value="{{ request('q') }}"
+                            value="{{ request('search') }}"
                         >
                     </div>
                     <div class="col-md-3">
@@ -82,7 +82,7 @@
                     </div>
                     <div class="col-md-2 d-flex gap-1">
                         <button type="submit" class="btn btn-sm btn-primary w-100">Filter</button>
-                        @if(request()->hasAny(['q', 'category', 'sort']))
+                        @if(request()->hasAny(['search', 'category', 'sort']))
                             <a href="{{ route('chats.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
                         @endif
                     </div>
@@ -102,16 +102,18 @@
                     </div>
                     <p class="card-text text-break mb-3">{{ $chat->content }}</p>
 
-                    @if($chat->user_id === Auth::id())
-                        <div class="d-flex gap-2">
+                    <div class="d-flex gap-2">
+                        <a href="{{ route('chats.show', $chat->id) }}" class="btn btn-sm btn-outline-secondary">View</a>
+
+                        @if($chat->user_id === Auth::id())
                             <a href="{{ route('chats.edit', $chat->id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
                             <form action="{{ route('chats.destroy', $chat->id) }}" method="POST" onsubmit="return confirm('Delete this chat?');">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
                             </form>
-                        </div>
-                    @endif
+                        @endif
+                    </div>
                 </div>
             </div>
         @empty

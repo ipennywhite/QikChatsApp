@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Chat;
 use App\Models\Category;
+use App\Models\User;
 
 class ChatController extends Controller
 {
@@ -14,12 +15,12 @@ class ChatController extends Controller
         $query = Chat::with('user', 'category')->latest();
 
         // Apply search filter
-        if ($request->has('search') && $request->search !== '') {
+        if ($request->filled('search') && $request->search !== '') {
             $query->where('content', 'like', '%' . $request->search . '%');
         }
 
         // Apply category filter
-        if ($request->has('category') && $request->category !== '') {
+        if ($request->filled('category') && $request->category !== '') {
             $query->where('category_id', $request->category);
         }
 
@@ -33,10 +34,46 @@ class ChatController extends Controller
             }
         }
 
-        $chats = $query->paginate(10); // Fetch chats with related user and category, paginated
+        $chats = $query->paginate(10)->withQueryString(); // Fetch chats with related user and category, paginated
         $categories = Category::all(); // Fetch all categories
         return view('chats.index', compact('chats', 'categories'));
     }
+
+    // Dedicated search page: combined text + user + category filters 
+    public function search(Request $request)
+    {
+        $query = Chat::with('user', 'category')->latest();
+
+        // Apply search filter to post content
+        if ($request->filled('search') && $request->search !== '') {
+            $query->where('content', 'like', '%' . $request->search . '%');
+        }
+
+        // Apply User filter to user name
+        if($request->filled('user') && $request->user !== ''){
+            $userIds = User::where('name','like', '%' . $request->user . '%')->pluck('id');
+            $query->whereIn('user_id', $userIds);
+        }
+
+        // Apply category filter
+        if ($request->filled('category') && $request->category !== '') {
+            $query->where('category_id', $request->category);
+        }
+
+        // Apply sorting by latest or oldest
+        if ($request->has('sort')) {
+            $sort = $request->sort;
+            if ($sort === 'oldest') {
+                $query->oldest();
+            } else {
+                $query->latest();
+            }
+        }
+
+        $chats = $query->paginate(10)->whitQueryString(); // Fetch chats with related user and category, paginated
+        $categories = Category::all(); // Fetch all categories
+        return view('chats.search', compact('chats', 'categories'));
+    }   
 
     // chat create Page
     public function create()
@@ -75,10 +112,6 @@ class ChatController extends Controller
     {
         if (!auth()->check()) {
         return redirect()->route('login');
-        }
-
-        if ($chat->user_id !== auth()->id()) {
-            abort(403);
         }
         // Retrieve the chat by its ID
         if($chat->user_id !== auth()->id()){

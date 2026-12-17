@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,14 +14,21 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center fw-bold" href="{{ route('chats.index') }}">
-    <img src="{{ asset('images/logo.png') }}" alt="Qikchat Logo" width="30" height="30" class="d-inline-block align-text-top me-2 rounded-circle">
-    QikChatsApp
-</a>
+                <img src="{{ asset('images/logo.png') }}" alt="Qikchat Logo" width="30" height="30" class="d-inline-block align-text-top me-2 rounded-circle">
+                QikChatsApp
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav align-items-center">
+                    <li class="nav-item me-2">
+                        <a class="nav-link text-white" href="{{ route('chats.search') }}">Search</a>
+                    </li>
+                    <li class="nav-item me-3">
+                        <a class="nav-link text-white" href="{{ route('categories.index') }}">Categories</a>
+                    </li>
+
                     @auth
                         <li class="nav-item me-3 text-white-50">
                             Welcome, <span class="text-white fw-semibold">{{ Auth::user()->name }}</span>
