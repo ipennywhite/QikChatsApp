@@ -1,0 +1,44 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\ChatController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');    
+
+Route::get('/', [ChatController::class, 'index']);
+
+// Custom Auth routes
+Route::get('/register', [UserController::class, 'showRegisterForm'])->name('register.form');
+Route::post('/register', [UserController::class, 'register'])->name('register');
+
+Route::get('/login', [UserController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [UserController::class, 'login'])->name('login.submit');
+
+Route::post('/logout', [UserController::class, 'logout'])->middleware('auth')->name('logout');
+
+// chat routes
+Route::get('/chats', [ChatController::class, 'index'])->name('chats.index');
+Route::get('/chats/create', [ChatController::class, 'create'])->name('chats.create');
+Route::post('/chats', [ChatController::class, 'store'])->name('chats.store');
+Route::get('/chats/{chat}', [ChatController::class, 'show'])->name('chats.show');
+Route::get('/chats/{chat}/edit', [ChatController::class, 'edit'])->name('chats.edit');
+Route::put('/chats/{chat}', [ChatController::class, 'update'])->name('chats.update');
+Route::delete('/chats/{chat}', [ChatController::class, 'destroy'])->    name('chats.destroy');
