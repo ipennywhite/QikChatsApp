@@ -22,9 +22,9 @@ class Category extends Model
         return $this->hasMany(Chat::class);
     }
     // SEO-Friendly Category Slug URL
-    public function getRouteKeyName()
-    {
-        return 'slug';
-    }
+    // public function getRouteKeyName()
+    // {
+    //     return 'slug';
+    // }
     
 }

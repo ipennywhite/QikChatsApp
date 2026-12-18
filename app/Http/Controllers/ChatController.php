@@ -9,32 +9,31 @@ use App\Models\User;
 
 class ChatController extends Controller
 {
-    // chat index Page (with search, category filter, and sorting)
+    /**
+     * Display paginated chats with optional search, category, and sort filters.
+     */
     public function index(Request $request)
-    {
-        $query = Chat::with('user', 'category');
+    {         
+        $chatquery = Chat::with('user', 'category'); 
 
         // Apply search filter
         if ($request->filled('search') && $request->search !== '') {
-            $query->where('content', 'like', '%' . $request->search . '%');
+            $chatquery->where('content', 'like', '%' . $request->search . '%');
         }
 
         // Apply category filter
         if ($request->filled('category') && $request->category !== '') {
-            $query->where('category_id', $request->category);
+            $chatquery->where('category_id', $request->category);
         }
 
         // Apply sorting by latest or oldest
-        if ($request->has('sort')) {
-            $sort = $request->sort;
-            if ($sort === 'oldest') {
-                $query->oldest();
-            } else {
-                $query->latest();
-            }
+        if ($request->sort === 'oldest') {
+            $chatquery->oldest();
+        } else {
+            $chatquery->latest();
         }
 
-        $chats = $query->paginate(10)->withQueryString(); // Fetch chats with related user and category, paginated
+        $chats = $chatquery->paginate(10)->withQueryString(); // Fetch chats with related user and category, paginated
         $categories = Category::all(); // Fetch all categories
         return view('chats.index', compact('chats', 'categories'));
     }
@@ -42,33 +41,30 @@ class ChatController extends Controller
     // Dedicated search page: combined text + user + category filters 
     public function search(Request $request)
     {
-        $query = Chat::with('user', 'category');
+        $chatquery = Chat::with('user', 'category');
 
         // Apply search filter to post content or User name
         if ($request->filled('search') && $request->search !== '') {
             $search = $request->search;
             $userIds = User::where('name', 'like', '%' . $search . '%')->pluck('id');
 
-            $query->where('content', 'like', '%' . $search . '%')
+            $chatquery->where('content', 'like', '%' . $search . '%')
                   ->orWhereIn('user_id', $userIds);
         }
 
         // Apply category filter
         if ($request->filled('category') && $request->category !== '') {
-            $query->where('category_id', $request->category);
+            $chatquery->where('category_id', $request->category);
         }
 
         // Apply sorting by latest or oldest
-        if ($request->has('sort')) {
-            $sort = $request->sort;
-            if ($sort === 'oldest') {
-                $query->oldest();
-            } else {
-                $query->latest();
-            }
+        if ($request->sort === 'oldest') {
+            $chatquery->oldest();
+        } else {
+            $chatquery->latest();
         }
 
-        $chats = $query->paginate(10)->withQueryString(); // Fetch chats with related user and category, paginated
+        $chats = $chatquery->paginate(10)->withQueryString(); // Fetch chats with related user and category, paginated
         $categories = Category::all(); // Fetch all categories
         return view('chats.search', compact('chats', 'categories'));
     }   
@@ -94,7 +90,7 @@ class ChatController extends Controller
         // Validate the incoming request data
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'], // Category ID is required and must exist in the categories table
-            'content' => ['required', 'string', 'max:1000'], // Chat content is required and must be a string with a max length of 1000 characters
+            'content' => ['required', 'string', 'max:500'], // Chat content is required and must be a string with a max length of 1000 characters
             
         ]);
 
@@ -135,7 +131,7 @@ class ChatController extends Controller
         // Validate the incoming request data
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'], // Category ID is required and must exist in the categories table
-            'content' => ['required', 'string', 'max:250'], // Chat content is required and must be a string with a max length of 250 characters
+            'content' => ['required', 'string', 'max:500'], // Chat content is required and must be a string with a max length of 500 characters
         ]);
 
         // Update the chat with the validated data
